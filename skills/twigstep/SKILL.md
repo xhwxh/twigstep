@@ -1,5 +1,6 @@
 ---
 name: twigstep
+license: MIT
 description: Twigstep helps learners plan, practice, verify progress and trace sources. 面向“初始化学习空间”“刷新学习图谱”“我想系统学…”“带我一步步练…”“一起规划学习路径”“继续上次的课”“复习我的学习图谱”等请求，把大主题拆成小目标，逐轮带用户实操、纠错和延迟验收，按主题维护 Obsidian 兼容的 Markdown 学习空间和统一 HTML 图谱。Use for guided learning, deliberate practice and resuming a learning path. 普通的一次性问答、单独做题求解或代办任务无需启动课程。
 ---
 

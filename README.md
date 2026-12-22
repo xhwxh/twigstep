@@ -1,53 +1,57 @@
 # Twigstep
 
-[中文说明](README.zh-CN.md)
+[English](README.en.md)
 
-Tell your AI assistant what you want to learn. Twigstep helps you choose an outcome, try one task at a time, and build a connected set of notes you can take to your next session.
+告诉 AI 你想学什么，和它一起定目标。每次做一个小练习，练完得到反馈。下次换个 AI 工具，打开同一个学习目录就可以接着学。
 
-> I want to learn SQL. I have 20 minutes a day and want to spot errors in a sales report. Give me one small exercise, then wait for my answer.
+> 我想学 SQL，每天有 20 分钟，目标是看出销售报表中的错误。先给我一个小练习，等我作答。
 
-The coach can prepare the material or work from your own files. It explains what it reads and cites what it used, including the relevant section, page or timestamp. Close reading is reserved for passages worth studying firsthand. A generated exercise is labeled separately from its supporting sources.
+你可以只给主题，也可以指定书、讲义或网站。AI 先读资料，再用自己的话讲解。每次用到资料都给出对应的原文链接、章节、页码或时间点。特别值得精读时，才请你读指定片段。AI 自拟的题目与原理出处分开标明。
 
-## Install for your account
+## 安装到个人账号
 
-Use a local assistant with Agent Skills support, file access and Python 3.9+ on your PATH. The dashboard generator uses the standard library. An internet connection is needed to look up online sources. The instructions and dashboard currently use Chinese. Ask for coaching in your preferred language.
+使用支持 Agent Skills、能读写文件并运行 Python 3.9 或更新版本的本地 AI 工具。生成图谱只用 Python 标准库。查找在线资料需要联网能力。当前技能说明与图谱界面为中文，教学可以使用你指定的语言。
 
-1. Download the repository using **Code → Download ZIP** on GitHub and extract it.
-2. Copy the **entire** `skills/twigstep` folder to the location below. Create its parent directories if necessary. If you already have a folder named `twigstep`, back it up before replacing it.
-3. Restart the assistant. Open a separate, writable folder for your learning records and try the prompt below.
+1. 在 GitHub 选择 **Code → Download ZIP**，下载后解压。
+2. 把解压目录里的整个 `skills/twigstep` 文件夹复制到下表对应的位置。缺少父目录时先创建。已有同名目录时先备份。
+3. 重启 AI 工具，另开一个可写的学习文件夹，试着输入下表中的第一句话。
 
-| Assistant | Final file to check | Start a session |
+| 工具 | 安装后应能找到这个文件 | 第一次对话 |
 |---|---|---|
-| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/twigstep/SKILL.md` | `$twigstep Teach me SQL through practice.` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/twigstep/SKILL.md` | `/twigstep Teach me SQL through practice.` |
-| [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) | `~/.agents/skills/twigstep/SKILL.md` | `Use Twigstep to teach me SQL through practice.` |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/twigstep/SKILL.md` | `$twigstep 带我从零开始练 SQL` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/twigstep/SKILL.md` | `/twigstep 带我从零开始练 SQL` |
+| [Gemini CLI](https://geminicli.com/docs/cli/using-agent-skills/) | `~/.agents/skills/twigstep/SKILL.md` | `请用 Twigstep 带我从零开始练 SQL` |
 
-`~` means your home directory. Codex and Gemini CLI can share the same copy. Install once per computer. Open the same learning folder in any supported assistant to resume.
+`~` 代表用户主目录。Codex 和 Gemini CLI 可共用同一份安装。每台电脑只需在相应目录安装一次。
 
-### Terminal alternative for macOS and Linux
+### macOS 和 Linux 也可用终端复制
 
-From the extracted repository root, run the following in a terminal. For Claude Code, change the first line to `parent="$HOME/.claude/skills"`. Run once for each location you use.
+在解压后的仓库根目录运行以下命令。安装到 Claude Code 时把首行改为 `parent="$HOME/.claude/skills"`。每个安装位置执行一次。
 
 ```sh
 parent="$HOME/.agents/skills"
 mkdir -p "$parent" && mkdir "$parent/twigstep" && cp -R skills/twigstep/. "$parent/twigstep/"
 ```
 
-The command stops if the destination exists. You can inspect the included demo by opening [the HTML template](skills/twigstep/assets/atlas.html) locally and selecting **查看示例**.
+目标目录已存在时命令会停止。想先看看效果，可以直接在本地浏览器打开 [HTML 模板](skills/twigstep/assets/atlas.html)，点击「查看示例」。
 
-## What happens next
+## 第一次学和接着学
 
-1. Agree on a practical outcome and review a short roadmap. Each goal follows eight steps from setting the target and checking your starting point through practice, correction, spaced review and independent assessment.
-2. Make an attempt. The assistant checks your work and supplies targeted hints. Completing a demonstration alone does not earn mastery.
-3. Ask to pause. The assistant saves the next task in Markdown and regenerates **学习图谱.html**. Open the file in a browser. **参考资料** lists references by topic. The dashboard works offline, but external links may require internet access.
-4. Next time, open the same folder and ask Twigstep to resume. Due reviews are checked during sessions. There are no background reminders.
+1. 和教练商量最终要独立完成的任务，确认学习路径。每个目标依次经过定目标、诊断、拆能力、先尝试、补缺口、纠错、间隔复测和独立验收。
+2. 做一次尝试，交回结果。教练根据表现提示和纠错。跟着示范完成后还要经过独立练习和延迟验收。
+3. 说「先学到这里」。教练把下一步写进 Markdown，刷新「学习图谱.html」。用浏览器打开，在「参考资料」查看本主题用过的资料及对应知识点。图谱可以离线查看，外部链接可能需要联网。
+4. 下次打开同一目录，说「用 Twigstep 继续上次的学习」。教练在学习时检查到期复习项，不会在后台推送提醒。
 
-Try “Use only the attached manual, cite page numbers and tell me if it leaves something out.” When the assistant cannot read a source, it should say so. A reference helps you check a claim. The dashboard cannot verify the content of a source.
+可以指定「只用我上传的手册，给出页码，没写到的地方请告诉我」。AI 读不到资料时应明确说明。出处方便你回查，图谱本身无法判断原文是否支持某个结论。
 
-## Your notes and privacy
+## 记录和隐私
 
-By default, a new workspace lives in `LearningStudio/` under your working folder. Open that directory as an Obsidian vault if desired. Markdown holds the records. The HTML is a generated snapshot. Keep notes in **我的补充** for additions that should stay outside the dashboard. Back up the entire workspace, including attachments.
+新空间默认建在当前工作目录的 `LearningStudio/` 下。用 Obsidian 打开这个目录即可。Markdown 保存原始记录，HTML 是自动生成的快照。「我的补充」区域只留在笔记中。备份时请复制整个学习目录，包括附件。
 
-Keep personal workspaces separate from public repositories. The HTML embeds learning history. Your assistant's own data settings still apply. Check permissions before using private course material.
+学习空间与公开仓库分开存放。HTML 内含学习记录，分享前请检查。AI 工具仍会按照各自的数据设置处理内容，使用私人资料前请确认权限。
 
-If the skill is missing, check the path above and confirm that `scripts/` and `assets/` sit beside `SKILL.md`. If the dashboard is stale, ask Twigstep to refresh it from Markdown. Run `python3 -B -m unittest discover -s tests` from the repository to check the storage workflow without installing the skill.
+找不到技能时，核对上表路径，并确认 `scripts/`、`assets/` 和 `SKILL.md` 在同一目录。图谱过期时请教练从 Markdown 刷新。开发者可在仓库中运行 `python3 -B -m unittest discover -s tests` 验证存储流程，无需安装技能。
+
+## 开源许可
+
+Twigstep 采用 [MIT 许可证](LICENSE)。
