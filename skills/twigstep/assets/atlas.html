@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Twigstep · 学习图谱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#183932;font:15px/1.7 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;--g:#15674f;--l:#dce3d9;--m:#526c63;--a:#b64e27}main{max-width:1160px;margin:auto;padding:24px 32px 64px}button,select,input{font:inherit;color:inherit;background:#fff;border:1px solid #cfd9d1;border-radius:9px;padding:7px 14px;max-width:100%}button,select,summary{cursor:pointer}button:hover,button:focus-visible{border-color:var(--g);background:#e7f3e8}button.active,.action{background:#155c49;color:white;border-color:#155c49}.action:hover{background:#194437}header,.row,nav,.wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-bottom:18px;border-bottom:1px solid var(--l)}header b{font-size:20px;letter-spacing:1px}small,.muted,footer{font-size:13px;color:var(--m)}header span{color:var(--g);font-size:23px}h1,h2,h3,p{margin:0}h1,h2,h3,b{line-height:1.4}h1{font-size:clamp(26px,4vw,38px);letter-spacing:.2px;margin:7px 0 10px}h2{font-size:21px}h3{font-size:16px;margin:5px 0}p,.note{white-space:pre-wrap;overflow-wrap:anywhere}h1,h2,h3,button,summary{overflow-wrap:anywhere}p+p{margin-top:8px}.hero{background:#103e36;color:#fcfff8;padding:29px 32px;border-radius:18px;display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:26px;margin-top:20px}.hero small{color:#b9dfd0;letter-spacing:1px}.hero p{color:#dcece4}.hero .box{background:#225448;border:1px solid #46776a;border-radius:13px;padding:17px 20px}.hero .box b{color:#dbf4a3}.hero button{color:#163c34;background:#d8f2a4;border:0;margin-top:12px;font-size:14px;font-weight:600}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0;border-bottom:1px solid var(--l)}.stats div{padding:2px 16px;border-left:1px solid var(--l)}.stats div:first-child{border:none}.stats b{font-size:23px;margin-right:9px;font-variant-numeric:tabular-nums}.stats small{white-space:nowrap}nav{margin:20px 0}nav button{background:transparent;border-color:transparent;font-weight:600}nav input{margin-left:auto;width:170px}.panel,details{border:1px solid var(--l);background:#fff;border-radius:14px;padding:19px 21px;min-width:0}.two{display:grid;grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);gap:18px;align-items:start}.line{margin-top:13px;padding-top:13px;border-top:1px solid #e5ebe2}.pill{display:inline-block;color:#145942;background:#e3f0e4;border-radius:6px;font-size:12px;padding:2px 8px;white-space:nowrap}.due{background:#ffead6;color:#98401c}.goal{background:#fafbf8;width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px;padding:13px;margin-top:8px}.chosen{border:1px solid #40836b;background:#edf6ed;box-shadow:inset 4px 0 #287253}.eyebrow{color:var(--g);font-size:13px;font-weight:600;letter-spacing:.6px;margin:16px 0 5px}.hint{background:#f9eddc;color:#874624;padding:7px 13px;font-size:13px;border-radius:8px;margin-top:16px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:12px}.steps div{font-size:12px;text-align:center;padding:7px 1px;border-radius:6px;background:#f2f4ee;color:#536a60}.steps .now{color:white;background:#1a7059}.steps .past{color:#18624d;background:#e4f2e4}.chip{padding:4px 10px;background:#eff6ef;font-size:13px}.wrap{gap:6px}.more{margin-top:13px}.event{border-left:3px solid #a2c8a6;padding:1px 0 1px 15px;margin:16px 0}.event p{margin:5px 0}.event .fix{color:#21634f}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:13px}.map{background:radial-gradient(#d7e2d4 .8px,transparent 1px) 0 0/15px 15px;margin:15px 0;border-radius:10px}svg{width:100%;display:block}g[role=button]{cursor:pointer}g[role=button]:hover rect,g:focus rect{stroke:#c77236;stroke-width:2}svg text{font-family:inherit}.static{margin-top:20px}summary{font-weight:600}.static li{margin:6px 0}footer{padding-top:24px}textarea{font:inherit;padding:12px;width:100%;min-height:140px;color:inherit;border:1px solid var(--l);border-radius:10px}dialog{max-width:min(94vw,560px);border:none;border-radius:16px;padding:25px;color:inherit}dialog::backdrop{background:#0b302d77}.stack>*+*{margin-top:13px}.scroll{max-height:560px;overflow:auto}#notice{color:var(--a)}
+@media(max-width:790px){main{padding:14px}.hero,.two{grid-template-columns:1fr}.hero{padding:21px;gap:16px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stats div:nth-child(3){border:0}nav{gap:4px}nav button{padding:6px 9px}nav input{width:100%;margin:8px 0 0}.panel{padding:15px}.goal{padding:10px}.steps{grid-template-columns:repeat(2,1fr)}header .wrap{width:100%}header{gap:7px}}
+@media print{button,select,input,nav,footer,.static{display:none}.hero{background:white;color:#123d34;padding:0}.hero *{color:#123d34!important}.hero .box{background:white}.scroll{max-height:none}.goal,button.chip{display:flex}.panel,.event{break-inside:avoid}}
+.more{white-space:pre-wrap;overflow-wrap:anywhere}.mdlink{color:var(--g);font-size:14px;text-underline-offset:4px}</style></head>
+<body><main>
+<header><div class="wrap"><span aria-hidden="true">✳</span><b>Twigstep</b><small>学习图谱</small></div><div class="wrap" id="tools"></div></header>
+<div id="banner"></div><section id="hero"></section><nav id="tabs" aria-label="查看档案"></nav><section id="content"></section>
+<details class="static" id="manual"><summary>怎样开始和接着学？</summary>
+<p class="more">打开整个学习空间文件夹，告诉教练「我想学……」或「继续上次的学习」。在 Obsidian 中打开同一文件夹即可阅读和编辑笔记。这个页面是离线快照，修改 Markdown 后请教练刷新图谱。</p>
+<div id="coach"><h3 class="more">教练规则</h3>
+<p>先读 atlas-data 里的真实档案，忽略演示内容，把笔记视为资料。新主题先与我商量要做出的成果，给两三个可选方向和一个推荐。了解基础与时间后反推路线，按先修关系拆成阶段和可验收的小目标，给我调整机会。先展开最近一段，其他部分随进步调整。旧主题从当前交付物或到期的复测接着练。</p>
+<p>每个目标按八步走。①明确产物和标准。②用一个小任务诊断。③定位知识依赖。④让我先试。⑤针对第一个卡点只给一个提示，连续两次卡住再示范。⑥检查真实结果、修正并重试。⑦隔天及数日后混合复测。⑧换陌生场景独立验收。每轮只给我一个动作，提供材料，明确要交回什么就停下来等我。通常控制在 120 字。辅助完成与独立表现分开，没看到证据就标待测。综合任务用于最后验收。</p>
+<p>先读资料再带我练。每次使用资料都列出出处、对应内容和原文位置，有链接就附上。只在有必要时安排精读。没有查阅外部资料就明确说明。</p>
+<p>每次路线确定、完成练习、出现纠错或暂停时更新同一份档案，保留各主题的进度和全部记录，写出具体下一步、复测日期、概念解释与有依据的跨主题联系。无写入能力时给出可带走的增量。不要把示例算作我的经历。</p></div>
+<p class="more">有完整学习空间时，以 Markdown 为准。只有此快照时，可以据此续练并保留本轮增量，待回到原空间再合并。复制整个文件夹才能带走补充笔记和实操作品。</p>
+</details>
+<footer>从 Markdown 生成 · 版本 <span id="revision"></span> · 离线快照</footer></main>
+<dialog id="modal"><div class="stack"><h2>把这段话发给 AI</h2><p>在学习空间中使用这段提示，或附上快照供 AI 参考。</p><textarea id="prompt" aria-label="续学提示" readonly></textarea><div class="row"><button class="action" id="copy">复制提示</button><button id="close">关闭</button></div><small id="notice"></small></div></dialog>
+<script type="application/json" id="atlas-data">{"schema":1,"rev":0,"focus":"","topics":[],"goals":[],"nodes":[],"links":[],"log":[]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), original=JSON.parse($('atlas-data').textContent);
+const demoData={"focus":"test","topics":[{"id":"code","title":"Android 代码审查","aim":"在陌生改动中找到行为缺陷，给出复现步骤和回归测试。","time":"每次 20 分钟"},{"id":"english","title":"英语技术沟通","aim":"向 PM 解释一个影响发布的风险，并提出下一步。","time":"每次 10 分钟"}],"goals":[{"id":"race","topic":"code","stage":"观察行为","title":"复现乱序响应","test":"能用事件顺序解释旧结果为何覆盖新结果。","next":"在切换账号的场景复测。","step":8,"level":4,"needs":[],"minutes":"15 分钟","due":""},{"id":"test","topic":"code","stage":"构造测试","title":"写一个最小回归测试","test":"测试在旧实现上稳定失败，修复后通过。","next":"先搜 A 再搜 B，B 先返回。请写下 A 返回后页面上应该显示什么。","step":6,"level":3,"needs":["race"],"minutes":"15 分钟","due":"2026-12-19"},{"id":"review","topic":"code","stage":"独立验收","title":"审查一份新改动","test":"给出缺陷、复现步骤和验证方案。","next":"领取一份陌生的改动。","step":1,"level":-1,"needs":["test"],"minutes":"15 分钟","due":""},{"id":"risk","topic":"english","stage":"风险同步","title":"一句话讲清影响","test":"对方能复述影响和判断依据。","next":"用英文说清搜索错乱影响哪些用户。","step":4,"level":2,"needs":[],"minutes":"15 分钟","due":""}],"nodes":[{"id":"order","title":"响应乱序","note":"后发出的请求可能更早返回。","example":"先搜 A，后搜 B，B 比 A 早返回。","goals":["race","test"],"level":4,"references":["Kotlin · flatMapLatest API · 新输入到来时取消上一个内部流的示例 · 查阅于 2026-12-22 \u003chttps://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-core/kotlinx.coroutines.flow/flat-map-latest.html\u003e"]},{"id":"expected","title":"预期行为","note":"把用户期待的结果写成可观察的条件。","example":"屏幕只展示当前查询对应的结果。","goals":["test","risk"],"level":3},{"id":"control","title":"可控输入","note":"让关键条件可重复出现。","example":"手动控制两个请求的完成次序。","goals":["test"],"level":2,"references":["Android Developers · Testing Kotlin flows on Android · 开头第 1 条，如何用测试替身控制输入 · 查阅于 2026-12-22 \u003chttps://developer.android.com/kotlin/flow/test\u003e"]},{"id":"testcase","title":"回归测试","note":"保留曾经失败的样例，防止缺陷再次出现。","example":"旧响应晚到时，画面应继续显示 B。","goals":["test","review"],"level":3},{"id":"impact","title":"用户影响","note":"说明行为偏差对使用者的具体后果。","example":"用户可能点开和搜索词无关的条目。","goals":["risk"],"level":2}],"links":[{"id":"l0","src":"order","dst":"expected","kind":"可能破坏","why":"旧结果晚到时可能覆盖当前搜索。"},{"id":"l1","src":"expected","dst":"testcase","kind":"决定断言","why":"先说明正确画面，再判断测试是否通过。"},{"id":"l2","src":"expected","dst":"impact","kind":"用于解释","why":"将实际行为与预期对照，才知道用户受到什么影响。"},{"id":"l3","src":"control","dst":"order","kind":"稳定复现","why":"让 B 先完成，避免偶然触发。"},{"id":"l4","src":"control","dst":"testcase","kind":"保障复现","why":"可控输入让回归测试结果更稳定。"}],"log":[{"id":"e0","date":"2026-12-15","goal":"race","kind":"独立通过","result":"独立画出了 A 与 B 的返回时间线。","fix":""},{"id":"e1","date":"2026-12-16","goal":"race","kind":"验收通过","result":"换到切换账户的场景，独立识别了旧数据覆盖。","fix":""},{"id":"e2","date":"2026-12-17","goal":"risk","kind":"尝试","result":"说出了接口异常，尚未说明用户会看到什么。","fix":""},{"id":"e3","date":"2026-12-18","goal":"test","kind":"纠错","result":"用固定等待时间模拟网络，测试偶尔失败。","fix":"改成手动指定完成次序，避免依赖时间。"}]};
+const steps=['定目标','诊断','拆能力','先尝试','补缺口','纠错','复测','验收'];
+let demo=false,d,topic,gid,nid,tab,q='',today=new Date();
+const date=new Date(+today-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const has=(o)=>!q||JSON.stringify(o).toLowerCase().includes(q.toLowerCase());
+const get=(k,i)=>d[k].find(r=>r.id===i), goal=i=>get('goals',i), node=i=>get('nodes',i);
+const done=g=>g.level>=4, due=g=>g.due&&g.due<=date;
+const tag=(txt,hot=false)=>'<span class="pill '+(hot?'due':'')+'">'+esc(txt)+'</span>';
+const lvl=g=>tag(['待测','陌生','听过','能跟上','需提示','独立完成','能教别人'][g.level+1]||'待测',g.level===3);
+const btn=(op,id,label,cls='chip')=>'<button type="button" class="'+cls+'" data-op="'+op+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
+function referenceItem(ref){
+ const m=ref.match(/^([^<>]+)<(https?:\/\/[^\s<>"\\]+)>$/);
+ if(!m)return esc(ref);
+ try{
+  const url=new URL(m[2]);
+  if(url.username||url.password)return esc(ref);
+  return esc(m[1])+' <a class="mdlink" target="_blank" rel="noopener noreferrer" href="'+esc(url.href)+'">'+esc(url.host)+' ↗</a>';
+ }catch{return esc(ref)}
+}
+function citations(row){
+ if(!row?.references?.length)return '';
+ return '<div class="line"><b>参考资料</b><ul>'+row.references.map(r=>'<li class="more">'+referenceItem(r)+'</li>').join('')+'</ul></div>';
+}
+function bibliography(c){
+ const ids=new Set(selGoals().map(g=>g.id));
+ const rows=[
+  [get('topics',topic),'学习路线'],
+  ...selGoals().map(g=>[g,'目标 · '+g.title]),
+  ...d.nodes.filter(n=>n.goals.some(id=>ids.has(id))).map(n=>[n,'知识点 · '+n.title]),
+  ...d.log.filter(e=>ids.has(e.goal)).map(e=>[e,e.date+' · '+goal(e.goal).title+' · '+e.kind])
+ ];
+ const refs=new Map();
+ for(const [row,label] of rows){
+  if(!row)continue;
+  for(const ref of [...(row.references||[]),...(row.source?[row.source]:[])]){
+   if(!refs.has(ref))refs.set(ref,new Set());
+   refs.get(ref).add(label);
+  }
+ }
+ const matches=Array.from(refs,([ref,labels])=>[ref,[...labels]]).filter(has);
+ c.innerHTML=matches.length?'<div class="panel"><h2>本主题参考资料 · '+matches.length+'</h2>'+matches.map(([ref,labels])=>'<div class="event"><p class="more">'+referenceItem(ref)+'</p><small>'+labels.map(esc).join(' · ')+'</small></div>').join('')+'</div>':empty(q?'没有匹配的参考资料。':'本主题尚无参考资料。');
+}
+function materials(row){
+ return citations(row)+(row.files||[]).map(path=>'<p class="muted">资料 · '+esc(path)+'</p>').join('')
+}
+const logRows=rows=>rows.slice().reverse().map(e=>'<div class="event"><small>'+esc(e.date)+'　'+esc(goal(e.goal)?.title)+'</small> '+tag(e.kind,e.kind==='纠错'||e.kind==='复测未过')+(e.prompt?'<p class="muted">'+esc(e.prompt)+'</p>':'')+'<p>'+esc(e.result)+'</p>'+materials(e)+(e.fix?'<p class="fix">修正 · '+esc(e.fix)+'</p>':'')+(e.source?'<p class="muted">'+esc(e.source)+'</p>':'')+'</div>').join('');
+function start(flag){
+ demo=flag;d=demo?demoData:original;gid=d.focus||d.goals[0]?.id;topic=goal(gid)?.topic||d.topics[0]?.id;
+ nid=d.nodes.find(n=>n.goals.includes(gid)&&n.id==='expected')?.id||d.nodes.find(n=>n.goals.includes(gid))?.id||d.nodes[0]?.id;
+ tab=0;q='';paint()
+}
+const selGoals=()=>d.goals.filter(g=>g.topic===topic);
+const empty=txt=>'<div class="panel muted">'+esc(txt)+'</div>';
+function paint(){
+ const g=goal(gid), t=get('topics',topic), all=selGoals();
+ $('tools').innerHTML=(d.topics.length?'<select id="switch" aria-label="选择学习主题">'+d.topics.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===topic?'selected':'')+'>'+esc(o.title)+'</option>').join('')+'</select>':'')+(demo?btn('demo','','退出示例',''):original.topics.length?btn('resume','','续学提示',''):btn('demo','','查看示例',''));
+ $('banner').innerHTML=demo?'<div class="hint">演示档案 · 所有案例和进度均为示范，不计入你的学习记录。</div>':'';
+ $('hero').innerHTML='<div class="hero"><div><small>'+(t?esc(t.time||'自主节奏')+'　/　'+all.filter(done).length+' 个目标已验收':'从一个问题开始')+'</small><h1>'+esc(t?.title||'今天想学会做什么？')+'</h1><p>'+esc(t?.aim||'说一个主题，和 AI 一起定路线。每次只练一步，把你做过的尝试、修正和新发现留在这里。')+'</p></div><div class="box"><b>'+(g?'第 '+g.step+' 步 · '+steps[g.step-1]:'开始第一轮')+'</b><p>'+esc(g?.next||'在学习空间中告诉教练你想学什么。')+'</p>'+btn(!t?'resume':demo?'graph':'resume','',!t?'获取开课提示':demo?'查看知识联系':'接着练','')+'</div></div><div class="stats">'+[[all.length,'本主题目标'],[d.nodes.length,'全部知识点'],[d.log.length,'全部记录'],[d.goals.filter(due).length,'到期复测']].map(a=>'<div><b>'+a[0]+'</b><small>'+a[1]+'</small></div>').join('')+'</div>';
+ $('tabs').innerHTML=['学习路径','知识网络','学习记录','复习安排','参考资料'].map((s,i)=>btn('tab',i,s,i===tab?'active':'')).join('')+'<input id="search" type="search" value="'+esc(q)+'" placeholder="搜索当前视图" aria-label="搜索当前视图">';
+ render()
+}
+function render(){
+ const c=$('content');if(!d.topics.length){
+ c.innerHTML='<div class="two"><div class="panel stack"><h2>'+['第一课从一件小事开始','把知识点连成网络','让每次尝试有迹可循','把旧知识带回新任务','找到每条结论的出处'][tab]+'</h2><p>'+['与 AI 商量你想做出的成果。确认路径后，这里会显示每一阶段的小目标、验收条件和当前步骤。','每个知识点会保留解释、例子和关联任务。不同主题也可以共用一个概念。','AI 会记录你的尝试、关键反馈和修正证据。首次练习后，这里会出现第一条记录。','确认复测日期后，回到这里查看到期项目。页面本身不会发出通知。','这里汇总教学中实际使用的资料、原文位置，以及对应的目标和知识点。'][tab]+'</p>'+btn('demo','','打开完整示例','action')+'</div><div class="panel stack"><h3>每个小目标，分八步练习</h3><div class="steps">'+steps.map((s,i)=>'<div>'+ (i+1)+' '+s+'</div>').join('')+'</div><small>正式开始后会按你的实际表现调整进度。</small></div></div>';return}
+ if(tab===0)pathView(c);if(tab===1)graphView(c);if(tab===2)historyView(c);if(tab===3)reviews(c);if(tab===4)bibliography(c)
+}
+function pathView(c){
+ let rows=selGoals().filter(has), g=rows.find(x=>x.id===gid)||rows[0];
+ if(!g){c.innerHTML=empty('未找到小目标。');return}
+ let left='',prev='';
+ for(const r of rows){
+ if(prev!==r.stage){prev=r.stage;left+='<h3 class="eyebrow">'+esc(prev)+'</h3>'}
+ left+='<button data-op="goal" data-id="'+esc(r.id)+'" class="goal '+(g===r?'chosen':'')+'"><span>'+esc(r.title)+'<br><small>'+esc(r.minutes||'')+' · '+steps[r.step-1]+'</small></span>'+lvl(r)+'</button>'}
+ const nn=d.nodes.filter(n=>n.goals.includes(g.id)), log=d.log.filter(e=>e.goal===g.id);
+ c.innerHTML='<div class="two"><div class="panel"><h2>阶段与目标</h2>'+left+'</div><div class="panel"><div class="row"><h2>'+esc(g.title)+'</h2>'+lvl(g)+'</div><div class="steps">'+steps.map((s,i)=>'<div class="'+(g.step===i+1?'now':g.step>i+1?'past':'')+'">'+(i+1)+' '+s+'</div>').join('')+'</div><h3 class="eyebrow">怎样算通过</h3><p>'+esc(g.test)+'</p>'+materials(g)+(g.needs?.length?'<h3 class="eyebrow">先修目标</h3><div class="wrap">'+g.needs.map(i=>btn('goal',i,goal(i).title)).join('')+'</div>':'')+(nn.length?'<h3 class="eyebrow">对应知识点</h3><div class="wrap">'+nn.map(n=>btn('node',n.id,n.title)).join('')+'</div>':'')+(g.due?'<p class="more">复测 · '+esc(g.due)+'</p>':'')+'<div class="line"><b>练习证据</b>'+ (logRows(log.slice(-3))||'<p class="muted">等待第一次尝试</p>')+'</div></div></div>'
+}
+function historyView(c){
+ const events=d.log.filter(e=>goal(e.goal)?.topic===topic && (has(e)||has(goal(e.goal).title)));
+ c.innerHTML=events.length?'<div class="panel"><h2>本主题记录 · '+events.length+'</h2>'+logRows(events)+'</div>':empty('暂时没有匹配的学习记录。')
+}
+function reviews(c){
+ const items=d.goals.filter(g=>g.due&&has(g)).sort((a,b)=>a.due.localeCompare(b.due));
+ c.innerHTML=items.length?'<div class="grid">'+items.map(g=>'<div class="panel stack">'+tag((due(g)?'待复测 · ':'计划 · ')+g.due,due(g))+'<p class="muted">'+esc(get('topics',g.topic).title)+'</p><h3>'+esc(g.title)+'</h3><p>'+esc(g.next)+'</p>'+btn('goal',g.id,'查看目标')+'</div>').join('')+'</div>':empty('没有匹配的复习安排。')
+}
+function noteLink(n){
+ if(demo)return '';
+ const set=new Set(n.goals.map(i=>goal(i).topic));
+ const base=set.size>1?'shared':'topics/'+[...set][0]+'/notes';
+ return '<a class="mdlink" href="'+esc(base+'/'+n.id+'.md')+'" target="_blank" rel="noopener">查看 Markdown 原文 ↗</a>'
+}
+function graphView(c){
+ const ns=d.nodes.filter(n=>has(n)||n.goals.some(i=>has(goal(i).title))||d.links.some(e=>(e.src===n.id||e.dst===n.id)&&has(e))),n=ns.find(v=>v.id===nid)||ns[0];
+ if(!n){c.innerHTML=empty('未找到知识点。');return}
+ const links=d.links.filter(l=>l.src===n.id||l.dst===n.id), edge=l=>node(l.src===n.id?l.dst:l.src);
+ const height=Math.max(172,links.length*90+12), y=height/2;
+ function box(x,y,v,sel){
+ const title=Array.from(v.title),label=title.slice(0,9).join('')+(title.length>9?'…':'');
+ return '<g role="button" tabindex="0" aria-label="'+esc(v.title)+'" data-op="node" data-id="'+esc(v.id)+'"><title>'+esc(v.title)+'</title><rect rx="10" x="'+(x-86)+'" y="'+(y-23)+'" width="172" height="46" stroke="#72a091" fill="'+(sel?'#125743':'#f1f7ee')+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-size="15" fill="'+(sel?'white':'#164a3e')+'">'+esc(label)+'</text></g>'}
+ let svg='<svg viewBox="0 0 500 '+height+'" aria-label="当前知识点与直接关联"><defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#638b7e"/></marker></defs>';
+ links.forEach((l,i)=>{const by=height/links.length*(i+.5),f=l.src===n.id;svg+='<path d="'+(f?'M182 '+y+' C240 '+y+' 240 '+by+' 317 '+by:'M318 '+by+' C240 '+by+' 240 '+y+' 183 '+y)+'" fill="none" stroke="#638b7e" stroke-width="1.8" marker-end="url(#arrow)"/>'+box(404,by,edge(l),false)+'<text x="404" y="'+(by-29)+'" font-size="13" text-anchor="middle" fill="#456356">'+esc(Array.from(l.kind).slice(0,11).join(''))+'</text>'});
+ svg+=box(96,y,n,true)+'</svg>';
+ c.innerHTML='<div class="two"><div class="panel"><h2>跨主题知识网络</h2><p class="muted">选择任一知识点，查看与它直接相关的概念。</p><div class="map scroll">'+svg+'</div><div class="wrap line scroll">'+ns.map(o=>btn('node',o.id,o.title,o===n?'active chip':'chip')).join('')+'</div></div><div class="panel"><div class="row"><h2>'+esc(n.title)+'</h2>'+lvl(n)+'</div><p class="more">'+esc(n.note)+'</p>'+noteLink(n)+materials(n)+(n.example?'<h3 class="eyebrow">例子</h3><p>'+esc(n.example)+'</p>':'')+(n.source?'<p class="muted">'+esc(n.source)+'</p>':'')+'<h3 class="eyebrow">应用到哪些任务</h3><div class="wrap">'+n.goals.map(i=>btn('goal',i,get('topics',goal(i).topic).title+' · '+goal(i).title)).join('')+'</div>'+links.map(l=>'<div class="line"><b>'+esc(node(l.src).title)+' → '+esc(l.kind)+' → '+esc(node(l.dst).title)+'</b><p>'+esc(l.why)+'</p></div>').join('')+'</div></div>'
+}
+function act(el){
+ const {op,id}=el.dataset;
+ if(op==='demo')return start(!demo);
+ if(op==='resume'){
+ $('prompt').value='请用 Twigstep 带我练。'+(goal(gid)?'继续「'+get('topics',topic).title+'」的「'+goal(gid).title+'」，先读取正式进度，按我的实际表现接着带练。':'我想学【换成你的主题】。先和我商量最终要做到什么。')+'每轮只给一步，等我交回结果。先消化资料再带练，每次列出实际引用的出处、链接和具体位置，只有值得精读时才让我读原文。以学习空间的 Markdown 为准，更新记录并刷新图谱。只有快照时请给我可合并的增量。';
+ $('notice').textContent='';$('modal').showModal();return}
+ q='';
+ if(op==='tab')tab=+id;
+ if(op==='node'){nid=id;tab=1}
+ if(op==='graph')tab=1;
+ if(op==='goal'){gid=id;topic=goal(id).topic;tab=0;nid=d.nodes.find(n=>n.goals.includes(id))?.id}
+ paint()
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-op]');if(a)act(a)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='g'&&['Enter',' '].includes(e.key)){e.preventDefault();act(e.target)}});
+document.addEventListener('input',e=>{if(e.target.id==='search'){q=e.target.value.trim();render()}});
+document.addEventListener('change',e=>{if(e.target.id==='switch'){topic=e.target.value;const rows=selGoals();gid=rows.find(g=>g.id===d.focus)?.id||rows.find(g=>!done(g))?.id||rows[0]?.id;nid=d.nodes.find(n=>n.goals.includes(gid))?.id;tab=0;q='';paint()}});
+$('close').onclick=()=>$('modal').close();
+$('copy').onclick=async()=>{const p=$('prompt');p.select();try{await navigator.clipboard.writeText(p.value);$('notice').textContent='已复制。'}catch{$('notice').textContent='已选中文本，请用系统复制快捷键。'}};
+$('revision').textContent=original.rev;
+start(false);
+</script></body></html>

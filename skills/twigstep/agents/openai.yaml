@@ -1,0 +1,4 @@
+interface:
+  display_name: "Twigstep"
+  short_description: "共同规划学习路径，逐步带练、纠错、复测并引用原始资料，持续更新知识网络与学习记录"
+  default_prompt: "用 $twigstep 和我一起规划一个学习主题，按小目标带我实操并更新学习图谱。"
