@@ -113,47 +113,21 @@ Learning SQL JOIN, which combines two tables. This is one possible path. Your pa
 
 ## Quick start
 
-Choose one method to install Twigstep for your account across projects on this computer. Use a local assistant that supports Agent Skills and can read and write files. Saving progress and building the dashboard require Python 3.9+ with its standard library.
-
-### Option 1 · Ask your assistant to install Twigstep
-
-Paste this into Codex, Claude Code or Gemini CLI.
-
-```text
-Install skills/twigstep from https://github.com/xhwxh/twigstep as a user-level skill for this assistant. Use your built-in installer if available, or copy the entire skill directory without upgrading Node.js. Ask before replacing an existing installation. Check SKILL.md, scripts, assets and the Python version, then tell me where you installed Twigstep and how to start my first lesson.
-```
-
-If your assistant cannot access GitHub or write to your home directory, use the terminal or manual steps below.
-
-### Option 2 · Run one command
-
-The [Skills CLI](https://github.com/vercel-labs/skills) requires Node.js 22.20.0 or newer. Check with `node -v`. This command installs from GitHub for your account across projects (`-g`). Confirm your preferred tools if prompted.
+**Install** once:
 
 ```sh
-npx skills add xhwxh/twigstep -g
+npx skills add xhwxh/twigstep -g -y
 ```
 
-To target all three assistants at once, use this command instead.
+**Update** when there is a new version:
 
 ```sh
-npx skills add xhwxh/twigstep -g -a codex claude-code gemini-cli
+npx skills update twigstep -g -y
 ```
 
-<details>
-<summary>Manual installation without Node.js</summary>
+Once installed, Twigstep works in Codex, Claude Code and Gemini CLI across all your projects. Updating overwrites any edits you made to the installed files, but not your learning records. Start a new conversation after you install or update.
 
-1. On GitHub, choose **Code → Download ZIP** and extract it, or use an existing copy of the repository.
-2. Copy the entire `skills/twigstep` folder into `~/.agents/skills/` for Codex and Gemini CLI, or `~/.claude/skills/` for Claude Code. The tilde means your home directory. Create missing parent directories and back up any existing installation first.
-3. Check the final path against the table below. The `scripts/` and `assets/` directories should sit beside `SKILL.md`.
-
-On macOS and Linux, you can also run the following from the repository root. For Claude Code, change the first line to `parent="$HOME/.claude/skills"`. The command stops if the destination exists.
-
-```sh
-parent="$HOME/.agents/skills"
-mkdir -p "$parent" && mkdir "$parent/twigstep" && cp -R skills/twigstep/. "$parent/twigstep/"
-```
-
-</details>
+You need Node.js 22.20.0 or newer to install, and Python 3.9 or newer to save your learning records. If the first run asks `Ok to proceed?`, press Enter.
 
 ## Start your first lesson
 

@@ -113,47 +113,21 @@
 
 ## 快速开始
 
-选择下面一种方式安装一次，就能在这台电脑的不同项目里使用 Twigstep。请使用支持 Agent Skills、能读写本地文件的 AI 工具。保存学习记录和生成图谱需要 Python 3.9 或更新版本，无需额外的 Python 包。
-
-### 方式一 · 让 AI 帮你安装
-
-把下面这段话发给你想用的 Codex、Claude Code 或 Gemini CLI。只需让它安装到当前工具的用户目录。
-
-```text
-请从 https://github.com/xhwxh/twigstep 获取 skills/twigstep，安装为当前 AI 工具的用户级 Skill。优先用内置安装器，也可以直接复制整个技能目录，无需升级 Node.js。若已有同名安装，先问我再覆盖。完成后检查 SKILL.md、scripts 和 assets，确认 Python 版本，告诉我安装位置和如何开始第一课。
-```
-
-如果 AI 无法访问 GitHub 或写入用户目录，改用下面的终端命令或手动安装。
-
-### 方式二 · 在终端运行一条命令
-
-使用 [Skills CLI](https://github.com/vercel-labs/skills) 需要 Node.js 22.20.0 或更新版本。用 `node -v` 查看版本。以下命令从 GitHub 安装，`-g` 表示对当前用户的所有项目生效。按提示确认目标工具。
+**安装**，只需一次：
 
 ```sh
-npx skills add xhwxh/twigstep -g
+npx skills add xhwxh/twigstep -g -y
 ```
 
-要同时安装到三个工具，直接改用这一条。
+**更新**，有新版时运行：
 
 ```sh
-npx skills add xhwxh/twigstep -g -a codex claude-code gemini-cli
+npx skills update twigstep -g -y
 ```
 
-<details>
-<summary>备用方式 · 手动安装，无需 Node.js</summary>
+安装后，Codex、Claude Code 和 Gemini CLI 都能在任何项目里使用。更新会覆盖你对已安装文件的修改，学习记录不受影响。安装或更新后，开一个新对话才会生效。
 
-1. 在 GitHub 选择 **Code → Download ZIP** 后解压。已有仓库副本可直接使用。
-2. 将整个 `skills/twigstep` 文件夹复制到对应的用户目录。Codex 和 Gemini CLI 共用 `~/.agents/skills/`，Claude Code 使用 `~/.claude/skills/`。`~` 表示用户主目录。缺少父目录时先创建，已有同名目录时先备份。
-3. 确认最终路径与下表一致，且 `scripts/` 和 `assets/` 与 `SKILL.md` 在同一层。
-
-macOS 和 Linux 用户也可以在仓库根目录执行以下复制命令。安装到 Claude Code 时把首行改为 `parent="$HOME/.claude/skills"`。目标目录已存在时命令会停止。
-
-```sh
-parent="$HOME/.agents/skills"
-mkdir -p "$parent" && mkdir "$parent/twigstep" && cp -R skills/twigstep/. "$parent/twigstep/"
-```
-
-</details>
+需要 Node.js 22.20.0 或更新版本来安装，Python 3.9 或更新版本来保存学习记录。第一次运行时，如果提示 `Ok to proceed?`，按回车继续。
 
 ## 开始第一课
 
