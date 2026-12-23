@@ -1,5 +1,8 @@
 """Round-trip the public CLI in a disposable learning space."""
+import datetime as dt
 import json
+import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -81,6 +84,88 @@ class AtlasTest(unittest.TestCase):
         self.apply(ok=False, base=0, goals=[dict(id='start', level=1)])
         self.apply(ok=False, base=1, goals=[dict(id='start', level=4, step=8)])
         self.assertEqual(self.page.read_bytes(), original)
+        self.run_cli('check')
+
+
+    # Level rules. Each update carries at most one pass, as a real session would.
+    def record(self, kind, day, prompt='', ok=True, **goal):
+        rev = self.read()['rev']
+        date = (dt.date.today() - dt.timedelta(days=100 - day)).isoformat()
+        row = dict(id=f'r{rev}', goal='start', kind=kind, date=date, result='表现')
+        if prompt:
+            row['prompt'] = prompt
+        patch = dict(base=rev, log=[row])
+        if goal:
+            patch['goals'] = [dict(id='start', **goal)]
+        self.apply(ok=ok, **patch)
+
+    def level(self):
+        return self.read()['goals'][0]['level']
+
+    def reach_four(self, day=1):
+        self.record('独立通过', day, f'题 {day}', level=3, step=7)
+        self.record('验收通过', day + 1, f'题 {day + 1}', level=4, step=8)
+
+    def test_level_four_needs_two_dates_and_two_tasks(self):
+        self.record('独立通过', 1, '题 A', ok=False, level=4, step=8)
+        self.record('独立通过', 1, '题 A', level=3, step=7)
+        self.record('验收通过', 1, '题 B', ok=False, level=4, step=8)
+        self.record('验收通过', 2, '题 A', ok=False, level=4, step=8)
+        self.record('验收通过', 2, ok=False, level=4, step=8)
+        self.record('验收通过', 2, '题 B', level=4, step=8)
+        self.assertEqual(self.level(), 4)
+        self.run_cli('check')
+
+    def test_future_dates_and_batched_passes_are_rejected(self):
+        self.record('尝试', 101, ok=False)
+        day = dt.date.today()
+        rows = [dict(id='a', goal='start', kind='独立通过', prompt='A', result='x',
+                     date=(day - dt.timedelta(days=1)).isoformat()),
+                dict(id='b', goal='start', kind='验收通过', prompt='B', result='x', date=day.isoformat())]
+        self.apply(ok=False, base=1, log=rows, goals=[dict(id='start', level=4, step=8)])
+        self.assertEqual(self.level(), -1)
+
+    def test_failed_retest_voids_earlier_passes(self):
+        self.reach_four()
+        self.record('复测未过', 7, ok=False)
+        self.record('复测未过', 7, level=3, step=6)
+        self.apply(ok=False, base=self.read()['rev'], goals=[dict(id='start', level=4, step=8)])
+        self.record('验收通过', 8, '题 C', ok=False, level=4, step=8)
+        self.reach_four(8)
+        self.assertEqual(self.level(), 4)
+
+    def test_level_five_needs_exception_and_explanation(self):
+        self.reach_four()
+        self.record('讲解通过', 3, '讲解与两个追问', ok=False, level=5)
+        self.record('例外通过', 3, '例外题')
+        self.record('讲解通过', 3, '讲解与两个追问', level=5)
+        self.assertEqual(self.level(), 5)
+        self.record('复测未过', 9, level=2, step=5)
+        self.reach_four(10)
+        self.apply(ok=False, base=self.read()['rev'], goals=[dict(id='start', level=5)])
+
+    def test_saved_levels_from_older_versions_still_load(self):
+        self.reach_four()
+        for log in self.space.glob('topics/*/logs/*.md'):
+            log.write_text(re.sub(r'^prompt:.*\n', '', log.read_text(encoding='utf-8'), flags=re.M), encoding='utf-8')
+        self.run_cli('render')
+        self.record('复测通过', 5, '题 D')
+        self.assertEqual(self.level(), 4)
+
+    def test_home_path_and_custom_name(self):
+        home = self.space.parent / 'home'
+        home.mkdir()
+        env = dict(os.environ, HOME=str(home), USERPROFILE=str(home))
+        subprocess.run([sys.executable, str(CLI), 'init', '~/Notes/我的 学习'], cwd=home, env=env, check=True)
+        self.assertTrue((home / 'Notes/我的 学习/README.md').is_file())
+        self.assertFalse((home / '~').exists())
+
+    def test_documented_examples_apply(self):
+        text = (CLI.parent / 'format.md').read_text(encoding='utf-8')
+        self.space = self.space.parent / 'docs'
+        self.run_cli('init')
+        for raw in re.findall(r'```json\n(\{"base".+?)\n```', text, re.S):
+            self.apply(**json.loads(raw))
         self.run_cli('check')
 
 

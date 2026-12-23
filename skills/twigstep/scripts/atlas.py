@@ -21,6 +21,10 @@ FIELDS = {
     "log": "id goal date kind result",
 }
 
+PASSES = ('独立通过', '复测通过', '验收通过')
+ADVANCED = ('例外通过', '讲解通过')
+KINDS = ('规划', '诊断', '尝试', '提示', '纠错', *PASSES, *ADVANCED, '复测未过', '暂停', '调整', '待核实')
+
 def require(ok, msg):
     if not ok:
         raise ValueError(msg)
@@ -108,13 +112,45 @@ def validate(d):
     for row in d['log']:
         iso(row['date'])
         require(row['goal'] in goals,'记录缺失目标')
-        require(row['kind'] in ['规划','诊断','尝试','提示','纠错','独立通过','复测通过','复测未过','验收通过','暂停','调整','待核实'],'记录类型无效')
-        if row['kind'] in ['独立通过','复测通过','验收通过']: passes[row['goal']].add(row['date'])
+        require(row['kind'] in KINDS,'记录类型无效')
+        if row['kind'] in PASSES: passes[row['goal']].add(row['date'])
     for i,g in goals.items():
         if g['level']>=4:
             require(g['step']==8 and len(passes[i])>=2 and any(r['goal']==i and r['kind']=='验收通过' and r['date']>min(passes[i]) for r in d['log']),i+' 需要不同日期的独立证据及第八步验收')
     for n in d['nodes']:
         if n['level']>=4: require(any(goals[i]['level']>=4 for i in n['goals']),'概念缺少已验收目标')
+
+def check_levels(old, new):
+    """Gate level changes made by one update. Levels already saved are left alone."""
+    before = {g['id']: g['level'] for g in old['goals']}
+    today = dt.date.today().isoformat()
+    added = {}
+    for row in new['log'][len(old['log']):]:
+        require(row['date'] <= today, '日志日期不能晚于今天 ' + row['id'])
+        if row['kind'] in PASSES + ADVANCED:
+            require(row.get('prompt', '').strip(), '通过记录须在 prompt 写明题目 ' + row['id'])
+        added.setdefault(row['goal'], []).append(row['kind'])
+    for g in new['goals']:
+        uid, level, kinds = g['id'], g['level'], added.get(g['id'], [])
+        require(sum(k in PASSES + ADVANCED for k in kinds) <= 1, uid + ' 一次更新最多一条通过记录')
+        require('复测未过' not in kinds or level <= 3, uid + ' 复测未过须降到 3 级或以下')
+        if level < 4 or level <= before.get(uid, -1):
+            continue
+        rows = [r for r in new['log'] if r['goal'] == uid]
+        failed = max((i for i, r in enumerate(rows) if r['kind'] == '复测未过'), default=-1)
+        since = rows[failed]['date'] if failed >= 0 else ''
+        rows = [r for r in rows[failed + 1:] if r['date'] >= since]
+        if level == 4:
+            good = [r for r in rows if r['kind'] in PASSES and r.get('prompt', '').strip()]
+            require(any(b['kind'] == '验收通过' and a['date'] < b['date'] and
+                        ' '.join(a['prompt'].split()) != ' '.join(b['prompt'].split())
+                        for a in good for b in good),
+                    uid + ' 升到 4 级需要两个日期、两道不同题目的独立通过，较晚一条为验收通过')
+        else:
+            require(before.get(uid, -1) == 4, uid + ' 须先到 4 级才能升到 5 级')
+            exam = next((i for i, r in enumerate(rows) if r['kind'] == '验收通过'), len(rows))
+            kinds = {r['kind'] for r in rows[exam + 1:]}
+            require(set(ADVANCED) <= kinds, uid + ' 升到 5 级需要验收之后的例外通过和讲解通过')
 
 def merge(d, patch):
     require(isinstance(patch,dict) and set(patch)<=set(FIELDS)|{'base','focus'},'增量字段不匹配')
@@ -142,6 +178,7 @@ def merge(d, patch):
     require(new!=d,'无变化')
     new['rev']+=1
     validate(new)
+    check_levels(d, new)
     return new
 
 
@@ -177,7 +214,7 @@ def lock(root, writing):
 def main():
     require(len(sys.argv)>=3,"用法：atlas.py init|migrate|read|apply|render|check 学习空间 [增量.json]")
     op=sys.argv[1]
-    path=Path(sys.argv[2]).absolute()
+    path=Path(sys.argv[2]).expanduser().absolute()
     require(not path.is_symlink(),"不支持符号链接入口")
     html=path.suffix.lower()=='.html'
     root=(path.parent if html else path).resolve()
